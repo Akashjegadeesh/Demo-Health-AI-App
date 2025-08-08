@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Health AI — Demo UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Login -->
+  <div id="login-screen" class="screen active">
+    <div class="card center-card">
+      <h1>Health AI</h1>
+      <p class="muted">Modern Care · Demo</p>
+      <input id="email" type="email" placeholder="Email" />
+      <input id="password" type="password" placeholder="Password" />
+      <button id="login-btn">Login as Patient</button>
+      <p class="muted small">Use any email — demo only</p>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app-screen" class="screen">
+    <header class="topbar">
+      <div class="logo">Health AI</div>
+      <div class="user-area">
+        <span id="user-greet">Hello, Patient</span>
+        <button id="logout-btn" class="linkbtn">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="leftcol">
+        <div class="card health-score">
+          <h3>Health Score</h3>
+          <div class="meter">
+            <div id="health-meter" class="meter-fill" style="width: 78%"></div>
+            <div class="meter-label">78 / 100</div>
+          </div>
+        </div>
+
+        <div class="card actions">
+          <button id="upload-open" class="primary">Upload Report (X-ray / PDF)</button>
+          <button id="symptom-open" class="secondary">Symptom Checker</button>
+          <button id="book-open" class="secondary">Book Appointment</button>
+        </div>
+
+        <div class="card history">
+          <h3>History</h3>
+          <ul id="history-list">
+            <li><strong>Chest X-ray</strong> — Pneumonia (Demo) • 05 Aug 2025</li>
+            <li><strong>Blood Test</strong> — Normal • 02 Jun 2025</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="rightcol">
+        <div class="card analysis" id="analysis-card">
+          <h3>Latest Analysis</h3>
+          <div id="analysis-content">
+            <p class="muted">No recent analysis. Upload a report to see AI results.</p>
+          </div>
+        </div>
+
+        <div class="card meds" id="meds-card" style="display:none;">
+          <h3>Medicine Recommendation</h3>
+          <div id="meds-content"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Upload Modal -->
+  <div id="upload-modal" class="modal">
+    <div class="modal-card">
+      <h3>Upload Report</h3>
+      <input id="file-input" type="file" accept=".png,.jpg,.jpeg,.pdf" />
+      <p class="muted">Supported: image or PDF (demo only).</p>
+      <div class="progress" id="upload-progress" style="display:none;">
+        <div id="upload-bar" class="progress-bar" style="width:0%"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="start-upload" class="primary">Start Analysis</button>
+        <button id="close-upload" class="linkbtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Symptom Modal -->
+  <div id="symptom-modal" class="modal">
+    <div class="modal-card">
+      <h3>Symptom Checker</h3>
+      <label>Symptoms (comma separated)</label>
+      <input id="symptoms" placeholder="e.g., cough, fever, shortness of breath" />
+      <label>Duration (days)</label>
+      <input id="duration" type="number" min="0" value="2" />
+      <div class="modal-actions">
+        <button id="run-symptom" class="primary">Check</button>
+        <button id="close-symptom" class="linkbtn">Close</button>
+      </div>
+      <div id="symptom-result" class="result-box"></div>
+    </div>
+  </div>
+
+  <!-- Book Modal -->
+  <div id="book-modal" class="modal">
+    <div class="modal-card">
+      <h3>Book Appointment</h3>
+      <label>Specialty</label>
+      <select id="specialty">
+        <option>General Physician</option>
+        <option>Pulmonologist</option>
+        <option>Cardiologist</option>
+      </select>
+      <label>Date & Time</label>
+      <input id="appt-datetime" type="datetime-local" />
+      <div class="modal-actions">
+        <button id="confirm-book" class="primary">Confirm</button>
+        <button id="close-book" class="linkbtn">Close</button>
+      </div>
+      <div id="book-result" class="result-box"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

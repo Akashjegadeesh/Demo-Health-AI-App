@@ -1,0 +1,45 @@
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#1565c0;
+  --muted:#6b7280;
+  --primary:#0b5ed7;
+}
+*{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+body{margin:0;background:var(--bg);color:#111}
+.screen{display:none;height:100vh}
+.screen.active{display:block}
+.center-card{max-width:360px;margin:8vh auto;padding:28px;background:var(--card);border-radius:12px;box-shadow:0 6px 20px rgba(12,25,40,0.07);text-align:center}
+.center-card input{width:100%;padding:10px;margin:10px 0;border:1px solid #e6eef9;border-radius:8px}
+button{padding:10px 14px;border-radius:10px;border:0;cursor:pointer}
+.primary{background:var(--primary);color:#fff}
+.secondary{background:#eef5ff;color:#063b70;border:1px solid #d6e8ff}
+.linkbtn{background:none;color:var(--accent);border:0;padding:6px 10px;cursor:pointer}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:linear-gradient(90deg,#fff,#f9fbff);box-shadow:0 2px 8px rgba(16,24,40,0.04)}
+.logo{font-weight:700}
+.container{display:flex;gap:18px;padding:20px;max-width:1100px;margin:20px auto}
+.leftcol{flex:1;display:flex;flex-direction:column;gap:16px}
+.rightcol{flex:1.4;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(12,25,40,0.04)}
+.health-score .meter{position:relative;height:64px;border-radius:10px;background:#f2f8ff;overflow:hidden}
+.meter-fill{height:100%;background:linear-gradient(90deg,var(--primary),#3aa0ff);border-radius:10px}
+.meter-label{position:absolute;right:12px;top:8px;color:#fff;font-weight:700}
+.actions button{width:100%;margin:8px 0}
+.history ul{list-style:none;padding:0;margin:0}
+.history li{padding:8px 0;border-bottom:1px dashed #eef3fb;color:var(--muted)}
+
+.modal{position:fixed;inset:0;background:rgba(10,12,20,0.35);display:none;align-items:center;justify-content:center;padding:20px}
+.modal .modal-card{width:100%;max-width:520px;background:var(--card);padding:18px;border-radius:12px}
+.modal.active{display:flex}
+.progress{height:12px;background:#edf5ff;border-radius:8px;margin:8px 0;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,#1e88e5,#5fb6ff);width:0%}
+.result-box{margin-top:12px;padding:10px;border-radius:8px;background:#f7fbff;color:#034;min-height:40px}
+
+.analysis p.muted{color:var(--muted)}
+.meds .pill{padding:10px;border-radius:8px;margin:6px 0;border-left:4px solid #e0f2ff;background:#fcfeff}
+.small{font-size:13px}
+@media (max-width:900px){
+  .container{flex-direction:column;padding:12px}
+  .rightcol{order:2}
+}
